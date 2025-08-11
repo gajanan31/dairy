@@ -1,0 +1,82 @@
+:host {
+  position: relative;
+  height: 100vh;
+  padding-left: 50px;    /* change padding to left */
+  display: flex;
+  justify-content: flex-start;  /* align left */
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Background image as a separate absolute layer */
+:host::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('/assets/bg_login.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(2px) brightness(0.5); /* reduced blur from 4px to 2px */
+  z-index: 0;
+}
+
+/* Dark transparent overlay on top of blurred image */
+:host::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+/* Login container above overlays */
+.login-container {
+  position: relative;
+  z-index: 2;
+  width: 320px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  color: #333;
+  background: rgba(255, 255, 255, 0.55);
+
+}
+
+
+
+.login-container h2 {
+  margin-bottom: 1.5rem;
+  color: #1976d2;
+}
+
+.login-container label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.login-container button {
+  margin-top: 2rem;
+  width: 100%;
+  background-color: #1976d2;
+  color: white;
+  font-weight: bold;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background-color: #115293;
+}

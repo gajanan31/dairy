@@ -1,0 +1,17 @@
+<ng-container *ngIf="showFullLayout; else simpleLayout">
+  <app-header></app-header>
+
+  <div class="main-layout">
+    <app-left-menu></app-left-menu>
+
+    <div class="body-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+</ng-container>
+
+<ng-template #simpleLayout>
+  <router-outlet></router-outlet>
+</ng-template>
